@@ -8,7 +8,7 @@ Sentri is an Android prototype for private check-ins, payment and message review
 | --- | --- |
 | Live site | [GitHub Pages](https://anshul-real.github.io/sentri-website/) |
 | Android source | [Sentri repository](https://github.com/ANSHUL-REAL/sentri) |
-| APK and demo | [Sentri 3.8.0 release](https://github.com/ANSHUL-REAL/sentri/releases/tag/v3.8.0) |
+| APK and demo | [Sentri releases](https://github.com/ANSHUL-REAL/sentri/releases) |
 | Idea deck | [Landscape PDF](assets/Sentri-Landscape.pdf) |
 
 ## Run locally
