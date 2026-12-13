@@ -114,7 +114,17 @@ tabs.forEach((tab, index) => {
   });
 });
 
+function selectLinkedFeature() {
+  const index = panels.findIndex((panel) => '#' + panel.id === window.location.hash);
+  if (index < 0) return;
+  activate(index);
+  requestAnimationFrame(() => panels[index].scrollIntoView({ block: 'start' }));
+}
+
 if (tabs.length) {
-  activate(Math.max(0, panels.findIndex((panel) => '#' + panel.id === window.location.hash)));
+  activate(0);
   tablist.hidden = false;
+  selectLinkedFeature();
+  window.addEventListener('hashchange', selectLinkedFeature);
+  document.querySelector('.feature-shortcut').addEventListener('click', selectLinkedFeature);
 }

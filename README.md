@@ -2,7 +2,7 @@
 
 Sentri is an Android prototype for private check-ins, payment and message reviews, and room inspections. The site presents the prototype for the iQOO Builders Cup Open Innovation track.
 
-**Team** · Anshul Nautiyal and Pranav Ajit
+**Team Ragnarok** · Anshul Nautiyal and Pranav Ajit
 
 | Resource | Link |
 | --- | --- |

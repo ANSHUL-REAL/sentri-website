@@ -99,3 +99,10 @@ h1,h2,h3{line-height:1.1;letter-spacing:-.055em;font-weight:800}h1{font-size:cla
   .features,.demo,.validation{padding-block:48px}
   .footer{align-items:flex-start;flex-direction:column;gap:10px}
 }
+.video-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,660px);margin:20px auto}
+.video-links a{text-align:left;text-decoration:none;padding:13px 16px;border-radius:8px;border:1px solid var(--line);background:#fffefa}
+.video-links a:hover{border-color:var(--green);background:var(--soft);color:var(--ink)}
+.video-links strong,.video-links a>span{display:block}
+.video-links a>span,.video-credit{font-size:.88rem;color:var(--muted)}
+.feature-shortcut{display:inline-block;font-size:.9rem;font-weight:750;margin-top:13px;color:var(--green)}
+@media(max-width:560px){.video-links{grid-template-columns:1fr}}
