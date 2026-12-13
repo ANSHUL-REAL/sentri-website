@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sentri is an Android safety companion for travel, payment checks and room scans, built by Anshul Nautiyal and Pranav Ajit.">
+  <title>Sentri — Personal safety for the journey home</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="./"><img src="assets/icon.svg" width="42" height="42" alt="">Sentri</a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#demo">Demo</a><a href="#team">Team</a></nav>
+  <a class="button small" href="#downloads">Get Sentri <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-heading">
+    <div class="intro">
+      <p class="eyebrow"><span></span> ANDROID / ON-DEVICE AI</p>
+      <h1 id="hero-heading">Personal safety for the <em>journey home.</em></h1>
+      <p class="lede">Set a private check-in reminder, review a payment QR code or take a second look around an unfamiliar room.</p>
+      <div class="actions"><a class="button" href="https://github.com/ANSHUL-REAL/sentri/releases/download/v3.8.0/Sentri-3.8.0.apk">Download APK <span aria-hidden="true">↓</span></a><a class="button ghost" href="#demo">Watch demo</a></div>
+      <p class="byline">Built by Anshul Nautiyal and Pranav Ajit</p>
+    </div>
+    <figure class="hero-visual"><img class="scene" src="assets/commuter.jpg" alt="Illustrated travellers boarding a train"><img class="phone" src="assets/home.png" alt="Sentri home screen with safety shortcuts"><figcaption>Check in on your terms.</figcaption></figure>
+  </section>
+
+  <section class="features" id="features"><div class="wrap">
+    <p class="eyebrow">BEFORE, DURING AND AFTER THE TRIP</p>
+    <h2>How Sentri helps</h2>
+    <div class="cards">
+      <article><p class="category">WOMEN’S SAFETY</p><h3>Check in after a late ride</h3><p>Set a Journey Guardian reminder, choose a trusted person in Family Circle, schedule a fake incoming call or open SOS. The reminder alerts your own phone. You decide when to send a message or share your location.</p></article>
+      <article><p class="category">DIGITAL SAFETY</p><h3>Look before you tap</h3><p>Preview the UPI ID and amount in a payment QR code. Check suspicious messages and links for common warning signs. Inspect APK permissions and review flags for known spyware apps.</p></article>
+      <article><p class="category">ROOM PRIVACY</p><h3>Review a possible lens</h3><p>On-device computer vision tracks camera-like shapes over multiple views. Lens reflections, magnetic readings and Wi-Fi or Bluetooth signals can give you something to investigate. Night vision requires a rear-camera compatibility check.</p></article>
+      <article><p class="category">LOCAL BY DESIGN</p><h3>Keep sensitive records on your phone</h3><p>Sentri encrypts saved evidence, scan records, medical cards and Family Circle entries on Android. Core checks run locally. Sharing and SOS use the phone services you choose.</p></article>
+    </div>
+  </div></section>
+
+  <section class="demo wrap" id="demo" aria-labelledby="demo-heading">
+    <div><p class="eyebrow">PRODUCT DEMO</p><h2 id="demo-heading">The Return Ticket</h2>
+    <p class="lede">A 71-second walkthrough of check-ins, SOS, payment reviews, room privacy and the medical card.</p>
+    <a href="https://drive.google.com/file/d/1M6ILwBc4awMPH4hT1FYcTsT0UI7c1tAB/view?usp=drivesdk">Watch on Google Drive ↗</a>
+    <aside><strong>Six voice languages</strong><p>Hindi, Marathi, Tamil, Telugu, Bengali and English, with compatible voices installed.</p></aside></div>
+    <video controls playsinline preload="none" width="540" height="960" poster="assets/demo-poster.jpg">
+      <source src="assets/demo.mp4" type="video/mp4">
+      <track kind="captions" src="assets/demo-en.vtt" srclang="en" label="English">
+      <a href="assets/demo.mp4">Download the demo video</a>
+    </video>
+  </section>
+  <section class="gallery wrap" aria-labelledby="screens-heading"><p class="eyebrow">IN THE APP</p><h2 id="screens-heading">See the screens</h2>
+  <div class="screens">
+    <figure><a href="assets/journey.png"><img src="assets/journey.png" alt="Journey Guardian reminder options" loading="lazy"></a><figcaption>Journey Guardian</figcaption></figure>
+    <figure><a href="assets/sos.png"><img src="assets/sos.png" alt="SOS calling and location options" loading="lazy"></a><figcaption>SOS options</figcaption></figure>
+    <figure><a href="assets/upi.png"><img src="assets/upi.png" alt="UPI payment preview with example amount" loading="lazy"></a><figcaption>UPI QR preview</figcaption></figure>
+    <figure><a href="assets/hindi.png"><img src="assets/hindi.png" alt="Sentri home screen in Hindi" loading="lazy"></a><figcaption>Hindi interface</figcaption></figure>
+  </div></section>
+  <section class="evidence wrap"><div><p class="eyebrow">PROTOTYPE VALIDATION</p><h2>What we tested</h2></div><div><p><strong>11 automated tests passed.</strong> On an Android emulator, a sample medical card reopened after a restart and a background check-in reminder arrived.</p><p>The camera model flagged 11 of 13 photos with visible cameras and 2 of 16 comparison photos in a small benchmark. Field testing on physical phones is the next step.</p><a href="https://github.com/ANSHUL-REAL/sentri/blob/main/Sentri-3.8-Review.md">Read the verification notes ↗</a></div></section>
+  <section class="downloads wrap" id="downloads"><div class="bundle"><p class="eyebrow">iQOO BUILDERS CUP / OPEN INNOVATION</p><h2>Try the prototype</h2><div class="actions"><a class="button" href="https://github.com/ANSHUL-REAL/sentri/releases/download/v3.8.0/Sentri-3.8.0.apk">Download signed APK</a><a class="button ghost" href="assets/Sentri-Landscape.pdf">Read the idea deck</a><a class="button ghost" href="https://github.com/ANSHUL-REAL/sentri">View source on GitHub</a></div></div></section>
+</main>
+<footer class="wrap" id="team"><div><a class="brand" href="./">Sentri</a><p>Anshul Nautiyal and Pranav Ajit</p></div><a href="https://github.com/ANSHUL-REAL/sentri-website">Website repository ↗</a></footer>
+</body>
+</html>
