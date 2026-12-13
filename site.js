@@ -1,22 +1,76 @@
-const reel = document.querySelector('#hero-video');
-const motionControl = document.querySelector('#reel-toggle');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const opening = document.querySelector('.opening');
+const model = opening.querySelector('.device-model');
+const controls = opening.querySelector('.device-controls');
+const chapters = Array.from(opening.querySelectorAll('.opening-chapter'));
+let currentChapter = 0;
+let angle = 154;
+let manual = false;
+let pendingFrame = 0;
+let origin = 0;
+let distance = 1;
 
-function startPreview() {
-  reel.play().catch(() => {});
+function setAngle(next) {
+  angle = next;
+  model.style.setProperty('--device-angle', next + 'deg');
 }
 
-motionControl.hidden = false;
-motionControl.addEventListener('click', () => {
-  if (reel.paused) startPreview();
-  else reel.pause();
+function updateScroll() {
+  pendingFrame = 0;
+  if (reducedMotion.matches) return;
+  const progress = Math.min(1, Math.max(0, (window.scrollY - origin) / distance));
+  const chapter = progress >= .66 ? 2 : progress >= .29 ? 1 : 0;
+  if (chapter !== currentChapter) {
+    currentChapter = chapter;
+    manual = false;
+    model.classList.remove('is-manual');
+    chapters.forEach((item, index) => item.classList.toggle('is-current', index === chapter));
+  }
+
+  opening.style.setProperty('--opening-progress', Math.max(.025, progress));
+  if (!manual) {
+    const turn = Math.min(1, Math.max(0, (progress - .08) / .51));
+    const eased = turn * turn * (3 - 2 * turn);
+    setAngle(154 + 182 * eased + 36 * Math.max(0, progress - .6) / .4);
+  }
+}
+
+function requestUpdate() {
+  if (!pendingFrame && !reducedMotion.matches) pendingFrame = requestAnimationFrame(updateScroll);
+}
+
+function measureOpening() {
+  origin = window.scrollY + opening.getBoundingClientRect().top;
+  distance = Math.max(1, opening.offsetHeight - opening.querySelector('.opening-sticky').offsetHeight);
+  requestUpdate();
+}
+
+function setupMotion() {
+  opening.classList.toggle('is-scroll', !reducedMotion.matches);
+  if (reducedMotion.matches) {
+    currentChapter = 0;
+    chapters.forEach((item, index) => item.classList.toggle('is-current', index === 0));
+    if (!manual) setAngle(154);
+  }
+  measureOpening();
+}
+
+controls.hidden = false;
+controls.querySelectorAll('button').forEach((button) => {
+  button.addEventListener('click', () => {
+    manual = true;
+    model.classList.add('is-manual');
+    const revolution = Math.round(angle / 360) * 360;
+    if (button.dataset.view === 'front') setAngle(revolution - 24);
+    else if (button.dataset.view === 'back') setAngle(revolution + (angle - revolution < -26 ? -206 : 154));
+    else setAngle(angle + Number(button.dataset.spin));
+  });
 });
-reel.addEventListener('play', () => { motionControl.textContent = 'Pause preview'; });
-reel.addEventListener('pause', () => { motionControl.textContent = 'Play preview'; });
-reducedMotion.addEventListener('change', (event) => {
-  if (event.matches) reel.pause();
-});
-if (!reducedMotion.matches) startPreview();
+
+window.addEventListener('scroll', requestUpdate, { passive: true });
+window.addEventListener('resize', measureOpening);
+reducedMotion.addEventListener('change', setupMotion);
+setupMotion();
 
 const panels = Array.from(document.querySelectorAll('.feature[data-tab]'));
 const tablist = document.querySelector('.feature-tabs');
@@ -64,17 +118,3 @@ if (tabs.length) {
   activate(Math.max(0, panels.findIndex((panel) => '#' + panel.id === window.location.hash)));
   tablist.hidden = false;
 }
-
-const model = document.querySelector('.device-model');
-const deviceControls = document.querySelector('.device-controls');
-let deviceAngle = 154;
-deviceControls.hidden = false;
-deviceControls.querySelectorAll('button').forEach((button) => {
-  button.addEventListener('click', () => {
-    const turn = Number(button.dataset.spin);
-    if (button.dataset.view === 'front') deviceAngle = -24;
-    else if (button.dataset.view === 'back') deviceAngle = 154;
-    else deviceAngle += turn;
-    model.style.setProperty('--device-angle', deviceAngle + 'deg');
-  });
-});

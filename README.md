@@ -23,7 +23,7 @@ Open [localhost:8000](http://localhost:8000). GitHub Pages publishes the static 
 
 - `index.html` contains the page content and video players.
 - `site.css` defines the responsive layout and self-hosted font.
-- `site.js` handles feature navigation and the silent preview. The full features remain readable with JavaScript disabled.
+- `site.js` handles feature navigation and the scroll-driven 3D opening. The full features remain readable with JavaScript disabled.
 - `assets/` contains app screenshots, the pitch deck, captions and video. The iQOO 16 segment is an illustrative 3D device concept paired with real Sentri UI.
 
-The site includes no analytics scripts or third-party video embeds. The opening preview respects reduced-motion preferences. The product demo includes English captions.
+The site includes no analytics scripts or third-party video embeds. The interactive 3D opening respects reduced-motion preferences. The product demo includes English captions.
