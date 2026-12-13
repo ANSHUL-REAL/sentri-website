@@ -1,10 +1,29 @@
 # Sentri website
 
-Public project site for Sentri, built by Anshul Nautiyal and Pranav Ajit.
+Sentri is an Android prototype for private check-ins, payment and message reviews, and room inspections. The site presents the prototype for the iQOO Builders Cup Open Innovation track.
 
-- [Live website](https://anshul-real.github.io/sentri-website/)
-- [Android source and release](https://github.com/ANSHUL-REAL/sentri)
+**Team** · Anshul Nautiyal and Pranav Ajit
 
-GitHub Pages serves the static files from the root of the main branch. The site includes a captioned demo, app screenshots and the idea deck. The signed APK is hosted in the Android project's GitHub release.
+| Resource | Link |
+| --- | --- |
+| Live site | [GitHub Pages](https://anshul-real.github.io/sentri-website/) |
+| Android source | [Sentri repository](https://github.com/ANSHUL-REAL/sentri) |
+| APK and demo | [Sentri 3.8.0 release](https://github.com/ANSHUL-REAL/sentri/releases/tag/v3.8.0) |
+| Idea deck | [Landscape PDF](assets/Sentri-Landscape.pdf) |
 
-To preview locally, run `python -m http.server 8000` in this directory and open `http://localhost:8000`.
+## Run locally
+
+```sh
+python -m http.server 8000
+```
+
+Open [localhost:8000](http://localhost:8000). GitHub Pages publishes the static site from the root of `main`.
+
+## Site structure
+
+- `index.html` contains the page content and video players.
+- `site.css` defines the responsive layout and self-hosted font.
+- `site.js` handles feature navigation and the silent preview. The full features remain readable with JavaScript disabled.
+- `assets/` contains app screenshots, the pitch deck, captions and video. The iQOO 16 segment is an illustrative 3D device concept paired with real Sentri UI.
+
+The site includes no analytics scripts or third-party video embeds. The opening preview respects reduced-motion preferences. The product demo includes English captions.
